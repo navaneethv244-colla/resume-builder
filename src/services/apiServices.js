@@ -12,3 +12,6 @@ export const deleteResumeAPI = async(id)=>{
 export const viewResumeAPI = async(id)=>{
     return await axiosServices('GET',`/resumes/${id}`,{})
 }
+export const editResumeAPI = async(id,reqBody)=>{
+    return await axiosServices('PUT',`/resumes/${id}`,reqBody)
+}

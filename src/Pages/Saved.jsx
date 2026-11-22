@@ -80,7 +80,7 @@ const Saved = () => {
               <TableCell component="th" scope="row">
               234
               </TableCell>
-             <TableCell align="right"><Link to={`/resume/:${item.id}`}>{item.name}</Link></TableCell>
+             <TableCell align="right"><Link to={`/resumes/${item.id}`}>{item.name}</Link></TableCell>
               <TableCell align="right">{item.jobTitle}</TableCell>
               <TableCell align="right"><Button onClick={()=>deleteResume(item.id)}>delete</Button></TableCell>
             </TableRow>

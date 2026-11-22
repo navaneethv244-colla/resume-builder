@@ -173,7 +173,7 @@ export default function ResumeInput({resumeDetails,setresumeDetails}) {
         alert('resume added successfully')
         const resumeId = response.data.id
         setTimeout(()=>{
-            navigate(`/resume/${resumeId}`)
+            navigate(`/resumes/${resumeId}`)
         },2000)
       }
       
