@@ -1,12 +1,12 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import Modal from '@mui/material/Modal';
-import TextField from '@mui/material/TextField';
-import Paper from '@mui/material/Paper';
-import { Stack } from '@mui/material';
-import { useRef } from 'react';
+import { TextField } from '@mui/material';
+import Stack from '@mui/material/Stack';
+import EditIcon from '@mui/icons-material/Edit';
+
 
 const style = {
   position: 'absolute',
@@ -16,73 +16,186 @@ const style = {
   width: 400,
   bgcolor: 'background.paper',
   border: '2px solid #000',
-  display:'flex',
-  flexDirection:'column',
   boxShadow: 24,
-  maxHeight: '90vh',
-  overflowY: 'auto',
   p: 4,
+  overflowY:'auto',
+  maxHeight:'85vh',
+  overflowX:'hidden'
 };
 
-const Edit = ({resumeDetails,setResumeDetails}) => {
-  console.log(resumeDetails)
-    const skillRef = useRef()
-     const [open, setOpen] = React.useState(false);
+
+
+export default function Edit({resumeDetails, setResumeDetails}) {
+
+  // console.log(resumeDetails);
+  
+  const skillRef = useRef()
+  const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
-  const addSkill =(skills)=> {
+
+
+  const addSkill = (skills) => {
     console.log(skills);
-    
+
+    if(skills){
+      const result = resumeDetails?.skills?.some(item => item.includes(skills))
+
+      if(result){
+        alert("Skills already exists")
+      }
+      else{
+        alert("Added")
+          setResumeDetails({...resumeDetails, skills:[...(resumeDetails?.skills || []), skills]})
+      }
+      skillRef.current.value = ""
+    }
+    else{
+      alert('Invalid')
+    }
   }
-  return (
+
+  const removeSkill = (skills) => {
+    console.log(skills);
+    setResumeDetails({
+      ...resumeDetails, 
+      skills:[...(resumeDetails?.skills?.filter((item) => item != skills)),]}) 
+    alert("Removed Successfully")
+  }
+
+  return ( 
     <div>
-      <Button onClick={handleOpen}>Edit</Button>
+      <div>
+          <Button
+            startIcon={<EditIcon />}
+            sx={{ color: 'brown', minWidth: 0, px: 0.5, gap: 0 }}
+            onClick={handleOpen}
+          >
+            Edit
+          </Button>
+      </div>
       <Modal
         open={open}
         onClose={handleClose}
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description"
+        
       >
-        <Paper elevation={3}>
-               <Box sx={style}>
-          <Typography id="modal-modal-title" variant="h6" component="h2">
-           Edit resume
+        <Box sx={style}>
+          <Typography sx={{width:'100%', backgroundColor:'brown', color:'beige', p:'4px', height:'30px', pt:'10px', pl:'10px'}}>
+            Edit Resume Details
           </Typography>
-          <Typography variant='h6'>
-            basic informations
+
+          <Typography variant="h5" fontWeight={700} sx={{my:'9px'}}>
+            Basic Information
           </Typography>
-            <TextField value={resumeDetails.name} onChange={(e)=>setResumeDetails({...resumeDetails,name:e.target.value})} id="standard-basic" label="FullName" variant="standard" />
-             <TextField value={resumeDetails.location} onChange={(e)=>setResumeDetails({...resumeDetails,location:e.target.value})} sx={{width:'750px'}} id="filled-basic" label="Location" variant="standard" />
-            <TextField value={resumeDetails.jobTitle} id="standard-basic" label="Choose Job Title" variant="standard" />
-          <Typography variant='h6'>
-            Contact details
-          </Typography>
-          <TextField value={resumeDetails.email} onChange={(e)=>setResumeDetails({...resumeDetails,email:e.target.value})} id="standard-basic" label="FullName" variant="standard" />
-          <TextField value={resumeDetails.contactNumber} onChange={(e)=>setResumeDetails({...resumeDetails,contactNumber:e.target.value})} id="standard-basic" label="FullName" variant="standard" />
-          <TextField value={resumeDetails.github} onChange={(e)=>setResumeDetails({...resumeDetails,github:e.target.value})} id="standard-basic" label="FullName" variant="standard" />
-          <Typography variant='h6'>
-            Education Details
-          </Typography>
-            <TextField value={resumeDetails.degree} onChange={(e)=>setResumeDetails({...resumeDetails,degree:e.target.value})} id="standard-basic" label="FullName" variant="standard" />
-            <TextField value={resumeDetails.college} onChange={(e)=>setResumeDetails({...resumeDetails,college:e.target.value})} id="standard-basic" label="FullName" variant="standard" />
-            <TextField value={resumeDetails.year} onChange={(e)=>setResumeDetails({...resumeDetails,yea:e.target.value})} id="standard-basic" label="FullName" variant="standard" />
-          <Typography variant='h4' sx={{fontWeight:'bold'}}>
-            Skills
-          </Typography>
-          <Stack direction="row" spacing={2} sx={{display:'flex',alignItems:'center'}}>
-               <TextField inputRef={skillRef} onChange={(e)=>setResumeDetails({...resumeDetails,skills:e.target.value})} id="standard-basic" label="skill" variant="standard" />
-              <Button onClick={()=>addSkill(skillRef)} variant="outlined" sx={{width:'10px',height:'40px',color:'brown'}}>Add</Button>
-          {
-            resumeDetails?.skills?.map(item=>(
-              <Button>{item}</Button>
-            ))
-          }
-          </Stack>
+
+          <TextField
+            onChange={(e) => setResumeDetails({...resumeDetails, name: e.target.value})}
+            value={resumeDetails.name}
+            fullWidth
+            id="full-name"
+            label="Full Name"
+            variant="standard"
+          />
+          <TextField
+            onChange={(e) => setResumeDetails({...resumeDetails, location: e.target.value})}
+            value={resumeDetails.location}
+            fullWidth
+            id="location"
+            label="Location"
+            variant="standard"
+          />
+          <TextField
+            onChange={(e) => setResumeDetails({...resumeDetails, jobTitle: e.target.value})}
+            value={resumeDetails.jobTitle}
+            fullWidth
+            id="job-title"
+            label="Job Title"
+            variant="standard"
+          />
+          
+          <Typography variant="h5" fontWeight={700} sx={{my:'9px'}}>
+              Contact Details
+            </Typography>
+            <TextField
+              onChange={(e) => setResumeDetails({...resumeDetails, email: e.target.value})}
+              value={resumeDetails.email}
+              fullWidth
+              id="email"
+              label="Email"
+              type="email"
+              variant="standard"
+            />
+            <TextField
+              onChange={(e) => setResumeDetails({...resumeDetails, contactNumber: e.target.value})}
+              value={resumeDetails.contactNumber}
+              fullWidth
+              id="contact-number"
+              label="Contact Number"
+              variant="standard"
+            />
+            <TextField
+              onChange={(e) => setResumeDetails({...resumeDetails, linkedIn: e.target.value})}
+              value={resumeDetails.linkedIn}
+              fullWidth
+              id="linkedin-link"
+              label="LinkedIn Link"
+              variant="standard"
+            />
+            <TextField
+              onChange={(e) => setResumeDetails({...resumeDetails, gitHub: e.target.value})}
+              value={resumeDetails.gitHub}
+              fullWidth
+              id="github-link"
+              label="GitHub Link"
+              variant="standard"
+            />
+
+            <Typography variant="h5" fontWeight={700} sx={{my:'9px'}}>
+              Education Details
+            </Typography>
+             <TextField
+                onChange={(e) => setResumeDetails({...resumeDetails, degree: e.target.value})}
+                value={resumeDetails.degree}
+                fullWidth
+                id="bachelors-degree"
+                label="Bachelors Degree"
+                variant="standard"
+              />
+              <TextField
+                onChange={(e) => setResumeDetails({...resumeDetails, college: e.target.value})}
+                value={resumeDetails.college}
+                fullWidth
+                id="college-name"
+                label="College/University Name"
+                variant="standard"
+              />
+              <TextField
+                onChange={(e) => setResumeDetails({...resumeDetails, year: e.target.value})}
+                value={resumeDetails.year}
+                fullWidth
+                id="graduation-year"
+                label="Year Of Graduation"
+                variant="standard"
+              />
+
+              <TextField sx={{width:'150px', mr:'40px', mt:'20px'}} inputRef = {skillRef} id='standard-basic'/>
+              
+              <Button onClick={() => addSkill(skillRef.current.value)} variant='outlined' sx={{width:'10px', height:'55px', color:'white', backgroundColor:'brown', mr:'40px', mt:'20px'}}>Add</Button>
+
+            <h2>Technical Skills</h2>
+              {
+                resumeDetails?.skills?.map((item)=> (
+                  <Button onClick={() => removeSkill(item)} sx={{color:'black' 
+                  }}>{item} <Box component="span" sx={{mx:'9px', color:'red'}}>x</Box> </Button>
+                ))
+              }
+
+          <Button sx={{mx:'160px', mt:'10px', border:'1px solid brown', color:'white', backgroundColor:'brown'}}>SAVE</Button>
         </Box>
-        </Paper>
       </Modal>
     </div>
-  )
-}
+  );
 
-export default Edit
+}

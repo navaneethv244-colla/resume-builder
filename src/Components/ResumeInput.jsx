@@ -163,7 +163,6 @@ export default function ResumeInput({resumeDetails,setresumeDetails}) {
       setresumeDetails({...resumeDetails,skills:jobSkills[resumeDetails.jobTitle],summary:summaries[resumeDetails.jobTitle]})
       handleNext()
   }
-
   const handleAddResume = async()=>{
     try {
       const response = await addResumeAPI(resumeDetails)
