@@ -3,7 +3,7 @@ import axios from "axios";
 //  instance. The instance shares the same request and response
 //  API as the default axios object,
 const axiosInstance = axios.create({
-  baseURL: "http://localhost:3000/",
+  baseURL: "https://ai-resume-builder-j575.onrender.com",
   timeout: 5000,
 });
 
